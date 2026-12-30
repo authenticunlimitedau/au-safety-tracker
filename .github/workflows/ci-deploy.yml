@@ -22,7 +22,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify
-      - run: python3 -m py_compile scripts/property_safety_tracker.py scripts/public_safety_beacon_tracker.py
+      - name: Verify Python self-tests, shell syntax, PWA manifest & zero-secret audit
+        run: |
+          python3 -m py_compile scripts/*.py
+          python3 scripts/suite_doctor.py --self-test
+          python3 scripts/property_safety_tracker.py --self-test
+          python3 scripts/public_safety_beacon_tracker.py --self-test
+          python3 scripts/field_env_scanner.py --self-test
+          bash -n scripts/omni_safety_suite_v2_master.sh
+          python3 -c "import json; json.load(open('public/manifest.webmanifest'))"
+          if grep -rnE --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist '(AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,}|gsk_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA|EC|OPENSSH|PRIVATE) KEY-----)' .; then exit 1; fi
       - name: Deploy to Cloudflare Pages (if configured)
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:

@@ -1,0 +1,45 @@
+{
+  "name": "Omni Safety Suite",
+  "short_name": "OmniSafety",
+  "description": "Zero-cost offline-first Property Safety Tracker, Polar Range Radar, Check-In Messenger, and ATAK CoT interop hub.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07090D",
+  "theme_color": "#D4AF37",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Check-In Messenger",
+      "short_name": "Check-In",
+      "url": "./?view=messenger",
+      "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Polar Range Radar",
+      "short_name": "Radar",
+      "url": "./?view=radar",
+      "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Export ATAK CoT",
+      "short_name": "Export CoT",
+      "url": "./?action=export-cot",
+      "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

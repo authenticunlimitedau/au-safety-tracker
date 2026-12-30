@@ -2,6 +2,9 @@ import { describe, it } from 'vitest';
 import assert from 'node:assert/strict';
 import {
   buildNwsAlertsUrl,
+  compassDirection,
+  computeBearingDeg,
+  countNearby,
   countOverdue,
   createFieldMessage,
   DEFAULT_BASE_CAMP,
@@ -14,6 +17,7 @@ import {
   fetchNwsAlerts,
   haversineMiles,
   markQueueSynced,
+  parseCotXml,
 } from '../src/lib/safetyTracker';
 
 const NOW = new Date('2026-12-29T18:10:00Z');
@@ -86,5 +90,25 @@ describe('safetyTracker', () => {
     );
     assert.equal(res.alerts.length, 1);
     assert.equal(res.alerts[0]?.event, 'Wind Advisory');
+  });
+
+  it('computes compass bearing, proximity radius alerts, and CoT XML round-trip', () => {
+    const northDeg = computeBearingDeg(36.0, -79.0, 37.0, -79.0);
+    assert.equal(northDeg, 0);
+    assert.equal(compassDirection(northDeg), 'N');
+    assert.equal(compassDirection(90), 'E');
+    assert.equal(compassDirection(225), 'SW');
+
+    const enriched = enrichBeacons(DEMO_BEACONS, DEFAULT_BASE_CAMP, NOW, 'closest', 1.0);
+    assert.equal(countNearby(enriched), 2);
+    assert.equal(enriched[0]?.withinRadius, true);
+
+    const xml = exportCotXml(DEMO_BEACONS, NOW);
+    const parsed = parseCotXml(xml, NOW);
+    assert.equal(parsed.length, DEMO_BEACONS.length);
+    assert.equal(parsed[0]?.agency, 'state-police');
+    assert.equal(parsed[1]?.agency, 'marshal');
+    assert.equal(parsed[2]?.agency, 'military');
+    assert.equal(parsed[3]?.agency, 'police');
   });
 });

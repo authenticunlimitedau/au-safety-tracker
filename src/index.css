@@ -1,0 +1,16 @@
+@import "tailwindcss";
+:root {
+  --au-bg: #09090d;
+  --au-surface: rgba(18, 18, 26, 0.86);
+  --au-border: rgba(212, 175, 55, 0.24);
+  --au-text: #f5f3ee;
+  --au-text-secondary: #c9c4b8;
+  --au-muted: #8f8a7e;
+  --au-accent: #d4af37;
+  --au-accent-bright: #f5c563;
+  --au-accent-ink: #09090d;
+}
+.au-glass { background: var(--au-surface); backdrop-filter: blur(16px); }
+.au-border { border: 1px solid var(--au-border); }
+.au-btn-accent { background: linear-gradient(135deg, var(--au-accent-bright), var(--au-accent)); color: var(--au-accent-ink); }
+.au-inset { background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.12); }
